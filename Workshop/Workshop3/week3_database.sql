@@ -18,7 +18,7 @@ CREATE TABLE course_levels (
 CREATE TABLE courses (
     course_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     level_id INT UNSIGNED NOT NULL,
-    course_name VARCHAR(150) NOT NULL,
+    course_name VARCHAR(100) NOT NULL,
     course_description TEXT NOT NULL,
     duration_weeks TINYINT UNSIGNED NOT NULL,
     image_url VARCHAR(500) NOT NULL,

@@ -1,17 +1,49 @@
+<?php
+  require_once __DIR__ . '/function.php';
+
+  $featuredCourses = [
+    [
+      "title" => "Web Development",
+      "description" => "Learn HTML, CSS and JavaScript to build modern websites.",
+      "image" => "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpN0w_T4AJJ8Q4UrgdE04wor8NudAVWIsjHM09fPiu0R6B920n4AtDlLMZ&s=10%20",
+      "alt" => "Laptop showing web development code",
+      "category" => ["Level" => "Beginner", "Length" => "6 weeks"]
+    ],
+    [
+      "title" => "Database Systems",
+      "description" => "Understand SQL, relational design and data management.",
+      "image" => "https://images.icon-icons.com/1502/PNG/512/officedatabase_103574.png",
+      "alt" => "Server racks representing databases",
+      "category" => ["Level" => "Beginner", "Length" => "5 weeks"]
+    ],
+    [
+      "title" => "Algorithms",
+      "description" => "Master problem solving with sorting, searching and recursion.",
+      "image" => "https://media.geeksforgeeks.org/wp-content/uploads/flowchart-3.jpg",
+      "alt" => "Student solving algorithm problems on a whiteboard",
+      "category" => ["Level" => "Intermediate", "Length" => "8 weeks"]
+    ]
+  ];
+
+  $beginnerCourses = getCoursesByLevel($featuredCourses, "Beginner");
+  $courseSummaries = getCourseSummaries($featuredCourses);
+  $totalWeeks = getTotalWeeks($featuredCourses);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LearnHub | Student Learning Resource Platform</title>
+  <title>Studs | Student Learning Resource Platform</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="site-header">
-    <img src="DogtheDeveloper.jpg" alt="LearnHub logo" class="logo">
+    <img src="DogtheDeveloper.jpg" alt="Studs logo" class="logo">
     <div>
-      <h1>LearnHub</h1>
+      <h1>Studs</h1>
       <p>Your one-stop student learning resource platform</p>
     </div>
   </header>
@@ -33,25 +65,37 @@
         <h2>Featured Courses</h2>
         <p>Explore our most popular courses designed to build your skills step by step.</p>
         <div class="card-grid">
+          <?php foreach ($featuredCourses as $course): ?>
           <article class="card">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQpN0w_T4AJJ8Q4UrgdE04wor8NudAVWIsjHM09fPiu0R6B920n4AtDlLMZ&s=10%20" alt="Laptop showing web development code">
-            <h3>Web Development</h3>
-            <p>Learn HTML, CSS and JavaScript to build modern websites.</p>
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <h3><?= $course["title"] ?></h3>
+            <p><?= $course["description"] ?></p>
+            <span><?= $course["category"]["Level"] ?> | <?= $course["category"]["Length"] ?></span><br>
             <a href="#">View course</a>
           </article>
-          <article class="card">
-            <img src="https://images.icon-icons.com/1502/PNG/512/officedatabase_103574.png" alt="Server racks representing databases">
-            <h3>Database Systems</h3>
-            <p>Understand SQL, relational design and data management.</p>
-            <a href="#">View course</a>
-          </article>
-          <article class="card">
-            <img src="https://media.geeksforgeeks.org/wp-content/uploads/flowchart-3.jpg" alt="Student solving algorithm problems on a whiteboard">
-            <h3>Algorithms</h3>
-            <p>Master problem solving with sorting, searching and recursion.</p>
-            <a href="#">View course</a>
-          </article>
+          <?php endforeach; ?>
         </div>
+
+        <h2>Beginner Courses</h2>
+        <div class="card-grid">
+          <?php foreach ($beginnerCourses as $course): ?>
+          <article class="card">
+            <img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>">
+            <h3><?= $course["title"] ?></h3>
+            <p><?= $course["description"] ?></p>
+            <span><?= $course["category"]["Level"] ?> | <?= $course["category"]["Length"] ?></span><br>
+            <a href="#">View course</a>
+          </article>
+          <?php endforeach; ?>
+        </div>
+
+        <h2>Course at a glance</h2>
+        <ul>
+          <?php foreach ($courseSummaries as $summary): ?>
+          <li><?= $summary ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <p>Total study time: <?= formatDuration($totalWeeks) ?></p>
       </section>
 
       <section id="materials">
@@ -85,7 +129,7 @@
 
         <h3>Video Lecture</h3>
         <video controls width="100%">
-          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+          <source src="video.mp4" type="video/mp4">
           Your browser does not support the video element.
         </video>
 
@@ -123,12 +167,12 @@
 
   <footer id="footer" class="site-footer">
     <div>
-      <h3>LearnHub</h3>
+      <h3>Studs</h3>
       <p>Supporting students in their learning journey.</p>
     </div>
     <div>
       <h3>Contact</h3>
-      <p>Email: support@learnhub.edu</p>
+      <p>Email: support@Studs.edu</p>
       <p>Phone: 0000000000</p>
     </div>
     <div>
@@ -136,7 +180,7 @@
       <p><a href="#courses">Courses</a></p>
       <p><a href="#materials">Materials</a></p>
     </div>
-    <p class="copyright">&copy; 2026 LearnHub. All rights reserved.</p>
+    <p class="copyright">&copy; 2026 Studs. All rights reserved.</p>
   </footer>
 
 </body>

@@ -1,6 +1,3 @@
--- Week 3 Workshop: Student Learning Resource Platform
--- Run this entire script in the project database opened in phpMyAdmin.
-
 SET FOREIGN_KEY_CHECKS = 0;
 
 DROP VIEW IF EXISTS course_resources;
@@ -10,9 +7,6 @@ DROP TABLE IF EXISTS course_levels;
 
 SET FOREIGN_KEY_CHECKS = 1;
 
--- 1NF and 3NF:
--- Course levels are stored in a separate table, so beginner/intermediate
--- data is not repeated in every course row.
 CREATE TABLE course_levels (
     level_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     level_name VARCHAR(50) NOT NULL,
@@ -20,7 +14,7 @@ CREATE TABLE course_levels (
     UNIQUE KEY uq_course_levels_level_name (level_name)
 ) ENGINE=InnoDB;
 
--- One course is linked to one course level.
+
 CREATE TABLE courses (
     course_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     level_id INT UNSIGNED NOT NULL,
@@ -38,8 +32,6 @@ CREATE TABLE courses (
         ON DELETE RESTRICT
 ) ENGINE=InnoDB;
 
--- One course can have many learning resources.
--- Resource data is kept separate to avoid repeating resource columns.
 CREATE TABLE resources (
     resource_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     course_id INT UNSIGNED NOT NULL,
@@ -54,12 +46,10 @@ CREATE TABLE resources (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- INSERT: Course levels
 INSERT INTO course_levels (level_id, level_name) VALUES
     (1, 'Beginner'),
     (2, 'Intermediate');
 
--- INSERT: Courses
 INSERT INTO courses
     (course_id, level_id, course_name, course_description, duration_weeks, image_url, image_alt)
 VALUES
@@ -100,7 +90,6 @@ VALUES
         'Computer network security'
     );
 
--- INSERT: Learning resources
 INSERT INTO resources
     (resource_id, course_id, resource_title, resource_type, file_url)
 VALUES
@@ -110,7 +99,6 @@ VALUES
     (4, 2, 'Database Systems Slides', 'Slides', 'resources/database-slides.pdf'),
     (5, 3, 'Past Algorithm Exam Papers', 'Exam Paper', 'resources/algorithm-exam.pdf');
 
--- INNER JOIN: returns only courses that have at least one resource.
 SELECT
     c.course_name,
     cl.level_name,
@@ -121,8 +109,6 @@ INNER JOIN course_levels AS cl ON cl.level_id = c.level_id
 INNER JOIN resources AS r ON r.course_id = c.course_id
 ORDER BY c.course_name, r.resource_title;
 
--- LEFT JOIN: returns every course, including Cybersecurity, which has no resource.
--- An unmatched right-hand resource produces NULL values.
 SELECT
     c.course_name,
     r.resource_title,
@@ -131,7 +117,6 @@ FROM courses AS c
 LEFT JOIN resources AS r ON r.course_id = c.course_id
 ORDER BY c.course_name, r.resource_title;
 
--- Reusable view based on the INNER JOIN.
 CREATE VIEW course_resources AS
 SELECT
     c.course_id,
@@ -144,12 +129,11 @@ FROM courses AS c
 INNER JOIN course_levels AS cl ON cl.level_id = c.level_id
 INNER JOIN resources AS r ON r.course_id = c.course_id;
 
--- Test the view.
+
 SELECT *
 FROM course_resources
 ORDER BY course_name, resource_title;
 
--- COUNT and GROUP BY: number of learning resources for each course.
 SELECT
     c.course_name,
     COUNT(r.resource_id) AS resource_count
@@ -158,7 +142,6 @@ LEFT JOIN resources AS r ON r.course_id = c.course_id
 GROUP BY c.course_id, c.course_name
 ORDER BY resource_count DESC, c.course_name;
 
--- CTE: first count resources, then include zero-resource courses.
 WITH ResourceCounts AS (
     SELECT
         course_id,
